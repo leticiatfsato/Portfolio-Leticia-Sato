@@ -1,9 +1,10 @@
 const CORES = ["#ff4f9a", "#ff7ab6", "#f7689f"];
-const VOLTA = Math.PI * 2; 
+const VOLTA = Math.PI * 2;
 
 function aleatorio(min, max) {
   return Math.random() * (max - min) + min;
 }
+
 function xy(angulo, distancia) {
   return [Math.cos(angulo) * distancia, Math.sin(angulo) * distancia];
 }
@@ -65,6 +66,7 @@ function ponta(c, angulo, abertura, comprimento) {
          "L" + polar(angulo, borda + alcance) +
          "L" + polar(angulo + abertura, borda - 5) + "Z";
 }
+
 function voo(x, y) {
   return ' style="--x:' + x.toFixed(1) + "px;--y:" + y.toFixed(1) + "px;animation-delay:" +
          aleatorio(0.03, 0.25).toFixed(2) + 's"';
@@ -173,7 +175,6 @@ function tipoChuva() {
     const centro = xy(direcao + aleatorio(-0.9, 0.9), distancia);
     const raio = aleatorio(6, 17) * (1.15 - distancia / 100);
     d += bolinha(centro, raio);
-    
     if (Math.random() < 0.7) escorridos += escorrer(centro[0], centro[1] + raio * 0.7, Math.max(3, raio * 0.4), aleatorio(10, 40));
   }
   const cometas = Math.round(aleatorio(3, 5));
@@ -223,6 +224,7 @@ function criarRespingo(x, y, tamanho, some, tipo) {
     }, 5000);
   }
 }
+
 document.body.insertAdjacentHTML("beforeend",
   '<svg width="0" height="0" aria-hidden="true" style="position:absolute">' +
   '<filter id="aquarela" x="-10%" y="-10%" width="120%" height="120%">' +
@@ -254,13 +256,12 @@ document.addEventListener("click", function (evento) {
   criarRespingo(evento.clientX, evento.clientY, aleatorio(130, 230) * escala, true);
 });
 
-
 const botao = document.getElementById("botao-todos");
 
 if (botao) {
   const projetos = document.querySelectorAll("details");
 
-  botao.addEventListener("click", function () 
+  botao.addEventListener("click", function () {
     const abrir = botao.textContent === "Abrir todos";
 
     projetos.forEach(function (projeto) {
