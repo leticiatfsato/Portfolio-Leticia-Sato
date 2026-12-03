@@ -133,7 +133,7 @@ footer { padding-block: 32px; color: var(--cinza); }
 a.linha:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 a.mais:focus-visible, a.linha:focus-visible { outline: 2px solid var(--texto); outline-offset: 4px; }
 
-.player{display:block;margin-top:1rem;border:0;border-radius:12px;max-width:100%}
+.player{display:block;width:100%;margin-top:1rem;border:0;border-radius:12px;max-width:100%}
 
 .colunas:has(.player) { grid-template-rows: repeat(8, auto) 1fr; gap: 0 100px; }
 .colunas:has(.player) > section { grid-column: 1; margin-bottom: 56px; }
